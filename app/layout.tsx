@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: "王坚 WAIC 2026｜让科学数据成为基础模型的原住民",
   description: "依据完整视频转写、现场报道与一手资料交叉核验的演讲整理稿和交互式逻辑地图。",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "./favicon.svg",
+    shortcut: "./favicon.svg",
   },
 };
 

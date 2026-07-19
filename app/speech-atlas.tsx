@@ -72,7 +72,12 @@ export default function SpeechAtlas() {
     </header>
 
     <section className="hero" id="top">
-      <div className="hero-image" role="img" aria-label="王坚在 WAIC 2026 主论坛演讲"><div className="image-credit">视频帧 · WAIC 2026 主论坛</div></div>
+      <div
+        className="hero-image"
+        role="img"
+        aria-label="王坚在 WAIC 2026 主论坛演讲"
+        style={{ backgroundImage: 'linear-gradient(180deg,transparent 58%,rgba(5,27,30,.78)),url("./images/01-science-data-native.jpg")' }}
+      ><div className="image-credit">视频帧 · WAIC 2026 主论坛</div></div>
       <div className="hero-copy">
         <p className="eyebrow">王坚 · 中国工程院院士</p>
         <h1>让科学数据成为<br />基础模型的<span>原住民</span></h1>
@@ -110,18 +115,18 @@ export default function SpeechAtlas() {
           <div className="step-controls"><button disabled={!activeStep} onClick={() => setActiveStep(v => Math.max(0,v-1))}>← 上一步</button><span>{activeStep+1} / 6</span><button disabled={activeStep===5} onClick={() => setActiveStep(v => Math.min(5,v+1))}>下一步 →</button></div>
         </article>
       </div>
-      <figure className="wide-figure"><img src="/images/02-kuhn-paradigm.jpg" alt="演讲中的库恩科学革命结构幻灯片" /><figcaption>05:00 左右的现场幻灯片：旧数据中的异常与新问题，是范式变化的入口。</figcaption></figure>
+      <figure className="wide-figure"><img src="./images/02-kuhn-paradigm.jpg" alt="演讲中的库恩科学革命结构幻灯片" /><figcaption>05:00 左右的现场幻灯片：旧数据中的异常与新问题，是范式变化的入口。</figcaption></figure>
     </section>}
 
     {view === "transcript" && <section className="panel">
       <Heading kicker="CLEAN TRANSCRIPT" title="演讲整理稿" desc="依据 16:42 视频逐段整理；删去重复口语和无意义停顿，校正专名，不改变论证含义。这不是演讲者审定的官方逐字稿。" />
       <div className="transcript-layout">
-        <aside className="transcript-toc"><span>章节导航</span>{transcriptSections.map((s,i) => <a href={`#section-${i+1}`} key={s.time}><small>{s.time}</small>{s.title}</a>)}<a className="download-link" href="/downloads/wang-jian-waic-2026-cleaned-transcript.md" download>↓ 下载 Markdown 稿</a></aside>
+        <aside className="transcript-toc"><span>章节导航</span>{transcriptSections.map((s,i) => <a href={`#section-${i+1}`} key={s.time}><small>{s.time}</small>{s.title}</a>)}<a className="download-link" href="./downloads/wang-jian-waic-2026-cleaned-transcript.md" download>↓ 下载 Markdown 稿</a></aside>
         <div className="transcript-body">
           <div className="editor-note"><strong>整理说明</strong><p>视频没有内嵌字幕轨。先用本地语音识别生成时间轴，再以画面、现场报道及一手资料校正 Caltech、NEOWISE、tokenization、Signor–Lipps、GeoGPT 等专名。</p></div>
           {transcriptSections.map((s,i) => <article id={`section-${i+1}`} className="transcript-section" key={s.time}><div className="section-time">{s.time}</div><h3>{s.title}</h3>{s.body.map(p => <p key={p}>{p}</p>)}
-            {i===1 && <figure><img src="/images/02-neowise-case.jpg" alt="王坚讲述 NEOWISE 高中生研究案例" /><figcaption>演讲中的 NEOWISE 案例；身份信息由 Caltech 与论文记录交叉核对。</figcaption></figure>}
-            {i===3 && <figure><img src="/images/03-spectrum-data.jpg" alt="幻灯片展示非文本地学数据" /><figcaption>幻灯片写“75% 以上”，口述及两篇现场报道记为“70% 以上”；本稿保留差异。</figcaption></figure>}
+            {i===1 && <figure><img src="./images/02-neowise-case.jpg" alt="王坚讲述 NEOWISE 高中生研究案例" /><figcaption>演讲中的 NEOWISE 案例；身份信息由 Caltech 与论文记录交叉核对。</figcaption></figure>}
+            {i===3 && <figure><img src="./images/03-spectrum-data.jpg" alt="幻灯片展示非文本地学数据" /><figcaption>幻灯片写“75% 以上”，口述及两篇现场报道记为“70% 以上”；本稿保留差异。</figcaption></figure>}
           </article>)}
         </div>
       </div>
